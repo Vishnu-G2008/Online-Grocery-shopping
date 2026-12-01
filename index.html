@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Shopping</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #c8e6c9, #81c784);
+            margin: 0;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .page-container {
+            background-color: #ffffff;
+            border: 3px solid #2e7d32;
+            border-radius: 10px;
+            width: 680px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 30px;
+            box-sizing: border-box;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .title-area {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .title-area h1 {
+            display: inline-block;
+            background-color: #fff8e1;
+            color: #1b5e20;
+            border: 2px solid #2e7d32;
+            border-radius: 6px;
+            padding: 10px 24px;
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .field-row {
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #222222;
+        }
+
+        .input-box {
+            width: 62%;
+            padding: 8px 10px;
+            margin-left: 10px;
+            border: 2px solid #66bb6a;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .input-box:focus {
+            outline: none;
+            border-color: #1b5e20;
+            background-color: #f9fbe7;
+        }
+
+        .grocery-list {
+            background-color: #f1f8e9;
+            border: 2px solid #aed581;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .grocery-item {
+            display: inline-block;
+            width: 47%;
+            margin-bottom: 12px;
+            font-weight: normal;
+            font-size: 15px;
+            color: #1b5e20;
+        }
+
+        .grocery-item label {
+            cursor: pointer;
+        }
+
+        .qty-input {
+            width: 48px;
+            padding: 3px 5px;
+            margin-left: 6px;
+            border: 1px solid #66bb6a;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .submit-area {
+            text-align: center;
+            margin: 22px 0 14px;
+        }
+
+        .submit-btn {
+            background-color: #ef6c00;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 11px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #e65100;
+        }
+
+        .order-status {
+            text-align: center;
+            color: #2e7d32;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 12px 0;
+            display: none;
+        }
+
+        .summary-bar {
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 2px solid #e0e0e0;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+
+        .summary-part {
+            display: inline-block;
+            width: 48%;
+        }
+
+        .summary-right {
+            text-align: right;
+        }
+
+        .summary-box {
+            width: 95px;
+            padding: 6px;
+            text-align: center;
+            font-weight: bold;
+            background-color: #fffde7;
+            border: 2px solid #fbc02d;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <div class="title-area">
+            <h1>Grocery Shopping</h1>
+        </div>
+
+        <form id="orderForm" onsubmit="submitOrder(event)">
+            <div class="field-row">
+                <label for="customerName">1) Customer Name :</label>
+                <input type="text" id="customerName" class="input-box" placeholder="Enter customer name" required>
+            </div>
+
+            <div class="field-row">
+                <label for="customerAddress">2) Address :</label>
+                <input type="text" id="customerAddress" class="input-box" placeholder="Enter delivery address" required>
+            </div>
+
+            <div class="field-row">
+                <label>3) Items to buy :</label>
+                <div class="grocery-list">
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="65" onchange="updateSummary()"> Rice (₹65)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="95" onchange="updateSummary()"> Dal (₹95)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="55" onchange="updateSummary()"> Wheat Flour (₹55)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="140" onchange="updateSummary()"> Cooking Oil (₹140)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="45" onchange="updateSummary()"> Sugar (₹45)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="20" onchange="updateSummary()"> Salt (₹20)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="110" onchange="updateSummary()"> Tea Powder (₹110)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="60" onchange="updateSummary()"> Milk (₹60)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="85" onchange="updateSummary()"> Coffee Powder (₹85)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="40" onchange="updateSummary()"> Bread (₹40)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="75" onchange="updateSummary()"> Eggs (₹75)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="50" onchange="updateSummary()"> Butter (₹50)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="35" onchange="updateSummary()"> Potatoes (₹35)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="45" onchange="updateSummary()"> Tomatoes (₹45)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="40" onchange="updateSummary()"> Onions (₹40)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                    <div class="grocery-item">
+                        <label><input type="checkbox" name="grocery" value="120" onchange="updateSummary()"> Ghee (₹120)</label>
+                        <input type="number" class="qty-input" min="1" value="1" onchange="updateSummary()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-area">
+                <button type="submit" class="submit-btn">Place Order</button>
+            </div>
+
+            <div id="orderStatus" class="order-status">
+                Order placed successfully!!!
+            </div>
+
+            <div class="summary-bar">
+                <div class="summary-part">
+                    <label for="priceBox">Price : ₹</label>
+                    <input type="text" id="priceBox" class="summary-box" value="0" readonly>
+                </div>
+                <div class="summary-part summary-right">
+                    <label for="countBox">Total items :</label>
+                    <input type="text" id="countBox" class="summary-box" value="0" readonly>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Calculate total price and total quantity for checked items
+        function updateSummary() {
+            const rows = document.querySelectorAll(".grocery-item");
+            let totalPrice = 0;
+            let totalQty = 0;
+
+            rows.forEach(function(row) {
+                const checkbox = row.querySelector('input[type="checkbox"]');
+                const qtyBox = row.querySelector(".qty-input");
+                let qty = Number(qtyBox.value);
+
+                if (qty < 1 || isNaN(qty)) {
+                    qty = 1;
+                    qtyBox.value = 1;
+                }
+
+                if (checkbox.checked) {
+                    totalPrice += Number(checkbox.value) * qty;
+                    totalQty += qty;
+                }
+            });
+
+            document.getElementById("priceBox").value = totalPrice;
+            document.getElementById("countBox").value = totalQty;
+        }
+
+        // Validate selection and show order confirmation
+        function submitOrder(event) {
+            event.preventDefault();
+            const count = Number(document.getElementById("countBox").value);
+
+            if (count === 0) {
+                alert("Please select at least one item.");
+                return;
+            }
+
+            document.getElementById("orderStatus").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
